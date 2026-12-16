@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOLT AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050914;color:white;font-family:Arial,sans-serif;text-align:center;padding:25px 18px}
+h1{color:#39aaff;font-size:35px;letter-spacing:5px;margin-top:35px}
+p{color:#91a9c8}
+.orb{width:190px;height:190px;border-radius:50%;margin:55px auto 25px;background:radial-gradient(circle,#64d9ff,#0878ed 45%,#06142d 72%);box-shadow:0 0 35px #168cff,0 0 85px #0754aa;animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.08);box-shadow:0 0 65px #168cff}}
+button{background:#087de5;color:white;border:0;border-radius:30px;padding:15px 25px;font-size:17px;margin:8px;cursor:pointer}
+input{width:90%;padding:15px;border-radius:25px;border:1px solid #168cff;background:#101b30;color:white;margin-top:35px}
+#answer{margin:25px auto;color:#65bdff;max-width:500px;line-height:1.6}
+</style>
+</head>
+<body>
+<h1>VOLT AI</h1>
+<p>ТВОЙ ЛИЧНЫЙ ИНТЕЛЛЕКТУАЛЬНЫЙ ПОМОЩНИК</p>
+<div class="orb"></div>
+<h2>Я VOLT. Чем могу помочь?</h2>
+<p id="answer">Система готова к работе.</p>
+<input id="question" placeholder="Напиши свой вопрос...">
+<br>
+<button onclick="ask()">Отправить</button>
+<button onclick="speak()">🎙 Говорить</button>
+<script>
+function ask(){
+let q=document.getElementById('question').value;
+if(!q)return;
+document.getElementById('answer').innerText='Ты спросил: '+q+'. Я VOLT AI. Подключение искусственного интеллекта будет следующим этапом.';
+}
+function speak(){
+if(!('speechSynthesis' in window)){alert('Голос недоступен');return;}
+let text=document.getElementById('answer').innerText;
+let msg=new SpeechSynthesisUtterance(text);
+msg.lang='ru-RU';
+msg.rate=0.9;
+msg.pitch=0.8;
+speechSynthesis.speak(msg);
+}
+</script>
+</body>
+</html>
